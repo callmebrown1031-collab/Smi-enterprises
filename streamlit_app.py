@@ -1,151 +1,32 @@
 import streamlit as st
-import pandas as pd
-import math
-from pathlib import Path
-
-# Set the title and favicon that appear in the Browser's tab bar.
-st.set_page_config(
-    page_title='GDP dashboard',
-    page_icon=':earth_americas:', # This is an emoji shortcode. Could be a URL too.
-)
-
-# -----------------------------------------------------------------------------
-# Declare some useful functions.
-
-@st.cache_data
-def get_gdp_data():
-    """Grab GDP data from a CSV file.
-
-    This uses caching to avoid having to read the file every time. If we were
-    reading from an HTTP endpoint instead of a file, it's a good idea to set
-    a maximum age to the cache with the TTL argument: @st.cache_data(ttl='1d')
-    """
-
-    # Instead of a CSV on disk, you could read from an HTTP endpoint here too.
-    DATA_FILENAME = Path(__file__).parent/'data/gdp_data.csv'
-    raw_gdp_df = pd.read_csv(DATA_FILENAME)
-
-    MIN_YEAR = 1960
-    MAX_YEAR = 2022
-
-    # The data above has columns like:
-    # - Country Name
-    # - Country Code
-    # - [Stuff I don't care about]
-    # - GDP for 1960
-    # - GDP for 1961
-    # - GDP for 1962
-    # - ...
-    # - GDP for 2022
-    #
-    # ...but I want this instead:
-    # - Country Name
-    # - Country Code
-    # - Year
-    # - GDP
-    #
-    # So let's pivot all those year-columns into two: Year and GDP
-    gdp_df = raw_gdp_df.melt(
-        ['Country Code'],
-        [str(x) for x in range(MIN_YEAR, MAX_YEAR + 1)],
-        'Year',
-        'GDP',
-    )
-
-    # Convert years from string to integers
-    gdp_df['Year'] = pd.to_numeric(gdp_df['Year'])
-
-    return gdp_df
-
-gdp_df = get_gdp_data()
-
-# -----------------------------------------------------------------------------
-# Draw the actual page
-
-# Set the title that appears at the top of the page.
-'''
-# :earth_americas: GDP dashboard
-
-Browse GDP data from the [World Bank Open Data](https://data.worldbank.org/) website. As you'll
-notice, the data only goes to 2022 right now, and datapoints for certain years are often missing.
-But it's otherwise a great (and did I mention _free_?) source of data.
-'''
-
-# Add some spacing
-''
-''
-
-min_value = gdp_df['Year'].min()
-max_value = gdp_df['Year'].max()
-
-from_year, to_year = st.slider(
-    'Which years are you interested in?',
-    min_value=min_value,
-    max_value=max_value,
-    value=[min_value, max_value])
-
-countries = gdp_df['Country Code'].unique()
-
-if not len(countries):
-    st.warning("Select at least one country")
-
-selected_countries = st.multiselect(
-    'Which countries would you like to view?',
-    countries,
-    ['DEU', 'FRA', 'GBR', 'BRA', 'MEX', 'JPN'])
-
-''
-''
-''
-
-# Filter the data
-filtered_gdp_df = gdp_df[
-    (gdp_df['Country Code'].isin(selected_countries))
-    & (gdp_df['Year'] <= to_year)
-    & (from_year <= gdp_df['Year'])
-]
-
-st.header('GDP over time', divider='gray')
-
-''
-
-st.line_chart(
-    filtered_gdp_df,
-    x='Year',
-    y='GDP',
-    color='Country Code',
-)
-
-''
-''
-
-
-first_year = gdp_df[gdp_df['Year'] == from_year]
-last_year = gdp_df[gdp_df['Year'] == to_year]
-
-st.header(f'GDP in {to_year}', divider='gray')
-
-''
-
-cols = st.columns(4)
-
-for i, country in enumerate(selected_countries):
-    col = cols[i % len(cols)]
-
-    with col:
-        first_gdp = first_year[first_year['Country Code'] == country]['GDP'].iat[0] / 1000000000
-        last_gdp = last_year[last_year['Country Code'] == country]['GDP'].iat[0] / 1000000000
-
-        if math.isnan(first_gdp):
-            growth = 'n/a'
-            delta_color = 'off'
-        else:
-            growth = f'{last_gdp / first_gdp:,.2f}x'
-            delta_color = 'normal'
-
-        st.metric(
-            label=f'{country} GDP',
-            value=f'{last_gdp:,.0f}B',
-            delta=growth,
-            delta_color=delta_color
-        )
+st.title("SMI ENTERPRISES - SMI AI")
+st.write("Deen + Quran Teacher + Internet Guru")
+st.write("By Suleiman, For The Ummah")
+name = st.text_input("Assalamu Alaikum, what is your name?")
+st.write("Welcome,", name)
+choice = st.selectbox("What do you want today?", ["Choose...", "Reminder about Allah", "Prophet Muhammad (SAW)", "Check Myself", "INTERNET GURU", "QURAN TEACHER"])
+if choice == "Reminder about Allah":
+    st.write("Allah says: He sent down tranquility into the hearts of the believers.")
+    st.write(name, ", if your heart is heavy, go and pray.")
+if choice == "Prophet Muhammad (SAW)":
+    st.write("Prophet Muhammad (SAW) was called Al-Amin, the Trustworthy.")
+    st.write("The best of you are those who learn the Quran and teach it.")
+if choice == "Check Myself":
+    fajr = st.radio("Did you pray Fajr today?", ["Yes", "No"])
+    st.write("Alhamdulillah! Keep going." if fajr == "Yes" else "Wake up! Fajr is your victory.")
+    quran = st.radio("Did you read Quran today?", ["Yes", "No"])
+    st.write("Masha Allah!" if quran == "Yes" else "Go and learn just 4 letters now.")
+if choice == "INTERNET GURU":
+    topic = st.text_input("What is your video about?")
+    st.write("Your VIRAL PLAN for:", topic)
+    st.write("HOOK: Stop! If you dont know this about " + topic + ", you are missing out!")
+    st.write("CAPTION: I learned this about " + topic + " and it changed me. #SMIEnterprises")
+    st.write("HASHTAGS: #SMIEnterprises #Nigeria #FYP #IslamicReminder")
+    st.write("SECRET: Post at 7pm Kaduna time. Reply to EVERY comment in 1 hour.")
+if choice == "QURAN TEACHER":
+    st.write("QURAN TEACHER - DAY 1")
+    st.write("1. ALIF - Aaaah - Like A in Allah")
+    st.write("2. BAA - Baa - Like B in Barnawa")
+    st.write("3. TAA - Taa - Like T in Tea")
+    st.write("4. THAA - Thaa - Tongue between teeth, like Th in Think")
+    st.write("Practice 3 times: Alif, Baa, Taa, Thaa")
