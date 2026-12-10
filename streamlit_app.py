@@ -15,6 +15,8 @@ if q:
     q = q.lower()
     if "mulk" in q:
         st.write("**Answer:** Surah Al-Mulk is Chapter 67, 30 verses. Read before sleep. It protects from punishment of the grave.")
+    elif "chase" in q or "silence" in q or "people" in q or "walk away" in q:
+        st.write("**Answer:** Don't chase, don't beg, don't force connections. If they walk away, it is Allah clearing your path.")
     elif "pray" in q or "salah" in q:
         st.write("**Answer:** Pray slowly. Check Wudu. Look at place of Sujood. Say Allahu Akbar clearly.")
     elif "quran" in q or "alif" in q:
@@ -26,7 +28,7 @@ if q:
     elif "sunnah" in q or "prophet" in q:
         st.write("**Answer:** Smile, start with Bismillah, use Miswak, eat with right hand.")
     else:
-        st.write("**Answer:** Good question. Ask me about Mulk, Salah, Quran, Money, Safety, Sunnah.")
+        st.write("**Answer:** Good question. Ask me about Mulk, Salah, Quran, Money, Safety, Sunnah, or People.")
 
 choice = st.selectbox("Choose Lesson...", ["QURAN TEACHER", "DEEN TEACHER", "INTERNET GURU"])
 
@@ -45,8 +47,15 @@ if choice == "QURAN TEACHER":
 
 elif choice == "DEEN TEACHER":
     st.header("Deen Teacher")
-    topic = st.selectbox("Choose Topic", ["Suratul Mulk", "5 Common Errors in Salah", "Sunnah of The Prophet"])
-    if topic == "Suratul Mulk":
+    topic = st.selectbox("Choose Topic", ["Daily Heart Reminder - Don't Chase", "Suratul Mulk", "5 Common Errors in Salah", "Sunnah of The Prophet"])
+    if topic == "Daily Heart Reminder - Don't Chase":
+        st.write("**By Mufti Menk**")
+        st.write("'You think I care if you don't talk to me?'")
+        st.write("1. Silence only exposes the truth.")
+        st.write("2. I don't chase, I don't beg, I don't force connections.")
+        st.write("3. If you walk away, I take it as Allah's way of clearing my path.")
+        st.write("Lesson: Keep your dignity. Trust Allah. Let people go.")
+    elif topic == "Suratul Mulk":
         st.write("**Surah Al-Mulk - Chapter 67 - 30 Verses**")
         st.markdown("# تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ")
         st.write("Tabarakalladhi biyadihil Mulk...")
@@ -54,7 +63,6 @@ elif choice == "DEEN TEACHER":
         st.write("1. Read it every night before sleep.")
         st.write("2. It protects you from punishment of the grave.")
         st.write("3. It intercedes for you on Day of Judgement.")
-        st.write("Practice: Memorize 1 verse per day.")
     elif topic == "5 Common Errors in Salah":
         st.write("1. Rushing - Pray slowly.")
         st.write("2. Not covering Awrah properly.")
