@@ -3,26 +3,31 @@ import requests
 
 st.set_page_config(page_title="SMI ENTERPRISES", page_icon="🕌")
 st.title("SMI ENTERPRISES - SMI AI")
-st.write("Deen + Quran Teacher + Internet Guru + Bukhari")
+st.write("Deen + Quran Teacher + Internet Guru + Hadith")
 st.write("By Suleiman, For The Ummah")
 
 name = st.text_input("Assalamu Alaikum, what is your name?")
 if name:
     st.success(f"Welcome, {name}!")
 
-choice = st.selectbox("Choose Lesson...", ["BUKHARI HADITH", "QURAN TEACHER", "DEEN TEACHER", "INTERNET GURU"])
+choice = st.selectbox("Choose Lesson...", ["HADITH - BUKHARI & MUSLIM", "QURAN TEACHER", "DEEN TEACHER", "INTERNET GURU"])
 
-if choice == "BUKHARI HADITH":
-    st.header("Sahih Al-Bukhari - All Hadith")
-    st.write("7,563 Hadith. Search or press Next.")
+if choice == "HADITH - BUKHARI & MUSLIM":
+    st.header("Sahih Hadith - All")
+    book = st.selectbox("Choose Book", ["Sahih Al-Bukhari", "Sahih Muslim"])
+    
+    if book == "Sahih Al-Bukhari":
+        url = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.json"
+        key = "bukhari"
+    else:
+        url = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-muslim.json"
+        key = "muslim"
 
-    # Load Bukhari once
-    if "bukhari" not in st.session_state:
-        with st.spinner("Loading all Bukhari..."):
-            url = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.json"
+    if key not in st.session_state:
+        with st.spinner(f"Loading {book}..."):
             data = requests.get(url).json()
-            st.session_state.bukhari = data["hadiths"]
-    all_hadith = st.session_state.bukhari
+            st.session_state[key] = data["hadiths"]
+    all_hadith = st.session_state[key]
 
     search = st.text_input("Search Hadith... Example: prayer, patience, kindness")
     if search:
@@ -30,7 +35,7 @@ if choice == "BUKHARI HADITH":
     else:
         results = all_hadith
 
-    st.write(f"Found: {len(results)} Hadith")
+    st.write(f"Found: {len(results)} Hadith in {book}")
 
     if "num" not in st.session_state:
         st.session_state.num = 0
@@ -42,10 +47,9 @@ if choice == "BUKHARI HADITH":
 
     if results:
         h = results[st.session_state.num]
-        st.write(f"**Hadith No: {h['hadithnumber']}**")
+        st.write(f"**{book} - Hadith No: {h['hadithnumber']}**")
         st.write(h["text"])
         st.write("---")
-        st.write("Narrated by: Bukhari")
 
 elif choice == "QURAN TEACHER":
     st.header("Learn Quran - See The Letters")
