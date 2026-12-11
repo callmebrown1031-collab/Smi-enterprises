@@ -62,8 +62,44 @@ elif choice == "QURAN TEACHER":
 
 elif choice == "DEEN TEACHER":
     st.header("Deen Teacher")
-    topic = st.selectbox("Choose Topic", ["Daily Heart Reminder", "Suratul Mulk", "5 Common Errors in Salah", "Sunnah of The Prophet"])
-    if topic == "Daily Heart Reminder":
+    topic = st.selectbox("Choose Topic", ["Common Errors in Salah - Full List", "Daily Heart Reminder", "Suratul Mulk", "Sunnah of The Prophet"])
+    if topic == "Common Errors in Salah - Full List":
+        st.write("30 Common Errors in Salah - Learn and Fix Them")
+        errors = [
+            "1. Praying without Wudu",
+            "2. Rushing in Salah",
+            "3. Not saying Takbeer clearly",
+            "4. Not raising hands properly",
+            "5. Looking around in Salah",
+            "6. Not covering Awrah properly",
+            "7. Praying with dirty clothes",
+            "8. Not standing straight in Qiyam",
+            "9. Reading too fast",
+            "10. Not pausing between movements",
+            "11. Not doing Ruku properly - back not straight",
+            "12. Not staying in Ruku long enough",
+            "13. Rushing up from Ruku",
+            "14. Not saying Sami Allahu Liman Hamidah",
+            "15. Not doing Sujood properly - nose not touching ground",
+            "16. Rushing in Sujood",
+            "17. Elbows on ground like a dog",
+            "18. Not sitting properly between Sujoods",
+            "19. Moving too much in Salah",
+            "20. Playing with clothes or phone",
+            "21. Yawning loudly without covering mouth",
+            "22. Praying while food is ready and you are hungry",
+            "23. Praying while needing toilet",
+            "24. Not facing Qibla correctly",
+            "25. Not making intention in heart",
+            "26. Talking in Salah",
+            "27. Laughing in Salah",
+            "28. Not following Imam",
+            "29. Going ahead of Imam",
+            "30. Not saying Salam properly at end",
+        ]
+        for e in errors:
+            st.write(e)
+    elif topic == "Daily Heart Reminder":
         st.write("By Mufti Menk")
         st.write("1. Silence only exposes the truth.")
         st.write("2. Do not chase, do not beg, do not force connections.")
@@ -73,12 +109,6 @@ elif choice == "DEEN TEACHER":
         st.write("Tabarakalladhi biyadihil Mulk")
         st.write("1. Read it every night before sleep.")
         st.write("2. It protects you from punishment of the grave.")
-    elif topic == "5 Common Errors in Salah":
-        st.write("1. Rushing - Pray slowly.")
-        st.write("2. Not covering Awrah properly.")
-        st.write("3. Looking around - Look at place of Sujood.")
-        st.write("4. Not saying Takbeer properly.")
-        st.write("5. Praying without Wudu.")
     else:
         st.write("1. Smile. 2. Start with Bismillah. 3. Use Miswak. 4. Eat with right hand. 5. Sleep on right side.")
 
