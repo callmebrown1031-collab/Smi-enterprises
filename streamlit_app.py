@@ -62,43 +62,68 @@ elif choice == "QURAN TEACHER":
 
 elif choice == "DEEN TEACHER":
     st.header("Deen Teacher")
-    topic = st.selectbox("Choose Topic", ["Common Errors in Salah - Full List", "Daily Heart Reminder", "Suratul Mulk", "Sunnah of The Prophet"])
-    if topic == "Common Errors in Salah - Full List":
-        st.write("30 Common Errors in Salah - Learn and Fix Them")
-        errors = [
-            "1. Praying without Wudu",
-            "2. Rushing in Salah",
-            "3. Not saying Takbeer clearly",
-            "4. Not raising hands properly",
-            "5. Looking around in Salah",
-            "6. Not covering Awrah properly",
-            "7. Praying with dirty clothes",
-            "8. Not standing straight in Qiyam",
-            "9. Reading too fast",
-            "10. Not pausing between movements",
-            "11. Not doing Ruku properly - back not straight",
-            "12. Not staying in Ruku long enough",
-            "13. Rushing up from Ruku",
-            "14. Not saying Sami Allahu Liman Hamidah",
-            "15. Not doing Sujood properly - nose not touching ground",
-            "16. Rushing in Sujood",
-            "17. Elbows on ground like a dog",
-            "18. Not sitting properly between Sujoods",
-            "19. Moving too much in Salah",
-            "20. Playing with clothes or phone",
-            "21. Yawning loudly without covering mouth",
-            "22. Praying while food is ready and you are hungry",
-            "23. Praying while needing toilet",
-            "24. Not facing Qibla correctly",
-            "25. Not making intention in heart",
-            "26. Talking in Salah",
-            "27. Laughing in Salah",
-            "28. Not following Imam",
-            "29. Going ahead of Imam",
-            "30. Not saying Salam properly at end",
-        ]
-        for e in errors:
-            st.write(e)
+    topic = st.selectbox("Choose Topic", ["How The Prophet Prayed - Full Guide", "Common Errors in Salah - Full List", "Daily Heart Reminder", "Suratul Mulk", "Sunnah of The Prophet"])
+    if topic == "How The Prophet Prayed - Full Guide":
+        st.write("Pray As The Prophet Prayed - Every Position In Detail")
+        part = st.selectbox("Choose Position", ["1. Before Salah", "2. Takbir - Allahu Akbar", "3. Qiyam - Standing", "4. Ruku - Bowing", "5. Sujood - Prostration", "6. Sitting - Tashahhud", "7. Salam - Ending"])
+        if part == "1. Before Salah":
+            st.write("1. Make Wudu properly, wash all parts.")
+            st.write("2. Wear clean clothes, cover Awrah.")
+            st.write("3. Face Qibla, stand straight, feet apart.")
+            st.write("4. Make intention in your heart, do not say it loud.")
+            st.write("5. Calm your heart, know you are standing before Allah.")
+        elif part == "2. Takbir - Allahu Akbar":
+            st.write("1. Raise hands to shoulders OR to ears - both are from Sunnah.")
+            st.write("2. Fingers open, not too tight, not too wide.")
+            st.write("3. Palms facing Qibla.")
+            st.write("4. Say Allahu Akbar clearly, not too fast.")
+            st.write("5. Then place right hand over left hand on chest.")
+            st.write("6. Look at place of Sujood, do not look around.")
+        elif part == "3. Qiyam - Standing":
+            st.write("1. Stand straight, do not lean.")
+            st.write("2. Right hand over left on chest.")
+            st.write("3. Do not move, do not play with clothes.")
+            st.write("4. Read Al-Fatiha slowly, verse by verse.")
+            st.write("5. Say Amin softly after Fatiha.")
+            st.write("6. Read a Surah after Fatiha in first 2 rakats.")
+        elif part == "4. Ruku - Bowing":
+            st.write("1. Say Allahu Akbar and go to Ruku.")
+            st.write("2. Hands on knees, fingers spread.")
+            st.write("3. Back straight like a flat table, head level with back.")
+            st.write("4. Do not raise head up, do not lower head down.")
+            st.write("5. Say Subhana Rabbiyal Adheem 3 times, slowly.")
+            st.write("6. Stay calm, do not rush.")
+            st.write("7. Rise up and say Sami Allahu Liman Hamidah.")
+            st.write("8. Stand straight until every bone is back in place.")
+        elif part == "5. Sujood - Prostration":
+            st.write("1. Say Allahu Akbar and go down.")
+            st.write("2. 7 parts touch ground: forehead plus nose, 2 palms, 2 knees, 2 toes.")
+            st.write("3. Fingers together, facing Qibla, hands beside shoulders.")
+            st.write("4. Elbows raised off ground, not flat like a dog.")
+            st.write("5. Stomach away from thighs, arms away from body.")
+            st.write("6. Say Subhana Rabbiyal Ala 3 times, slowly.")
+            st.write("7. Sit up straight between 2 Sujoods, say Rabbighfirli.")
+            st.write("8. Do second Sujood same as first.")
+        elif part == "6. Sitting - Tashahhud":
+            st.write("1. For first Tashahhud: sit on left foot, right foot upright.")
+            st.write("2. For last Tashahhud: sit on ground, left foot under right leg - Tawarruk.")
+            st.write("3. Hands on thighs, left hand flat, right hand fist with index finger pointing.")
+            st.write("4. Move index finger, look at finger.")
+            st.write("5. Read Attahiyyatu slowly, do not rush.")
+            st.write("6. Send Salawat on Prophet in last Tashahhud.")
+            st.write("7. Make dua before Salam.")
+        else:
+            st.write("1. Turn head to right, say Assalamu Alaikum Wa Rahmatullah.")
+            st.write("2. Turn head to left, say same.")
+            st.write("3. Turn enough so people behind see your cheek.")
+            st.write("4. Say it clearly, not too fast.")
+            st.write("5. After Salam, say Astaghfirullah 3 times.")
+    elif topic == "Common Errors in Salah - Full List":
+        st.write("30 Common Errors in Salah")
+        st.write("1. Praying without Wudu. 2. Rushing. 3. Not saying Takbeer clearly.")
+        st.write("4. Looking around. 5. Not covering Awrah. 6. Back not straight in Ruku.")
+        st.write("7. Nose not touching ground in Sujood. 8. Elbows on ground. 9. Moving too much.")
+        st.write("10. Not following Imam. 11. Going ahead of Imam. 12. Not saying Salam properly.")
     elif topic == "Daily Heart Reminder":
         st.write("By Mufti Menk")
         st.write("1. Silence only exposes the truth.")
