@@ -1,38 +1,53 @@
 import streamlit as st
+import requests
 
 st.set_page_config(page_title="SMI ENTERPRISES", page_icon="🕌")
 st.title("SMI ENTERPRISES - SMI AI")
-st.write("Deen + Quran Teacher + Internet Guru")
+st.write("Deen + Quran Teacher + Internet Guru + Bukhari")
 st.write("By Suleiman, For The Ummah")
 
 name = st.text_input("Assalamu Alaikum, what is your name?")
 if name:
     st.success(f"Welcome, {name}!")
 
-st.header("Ask SMI AI")
-q = st.text_input("Ask a question... Example: What is Suratul Mulk?")
-if q:
-    q = q.lower()
-    if "mulk" in q:
-        st.write("**Answer:** Surah Al-Mulk is Chapter 67, 30 verses. Read before sleep. It protects from punishment of the grave.")
-    elif "chase" in q or "silence" in q or "people" in q or "walk away" in q:
-        st.write("**Answer:** Don't chase, don't beg, don't force connections. If they walk away, it is Allah clearing your path.")
-    elif "pray" in q or "salah" in q:
-        st.write("**Answer:** Pray slowly. Check Wudu. Look at place of Sujood. Say Allahu Akbar clearly.")
-    elif "quran" in q or "alif" in q:
-        st.write("**Answer:** Start with Alif ا, Baa ب, Taa ت, Thaa ث. Then Jeem ج, Haa ح, Khaa خ, Daal د.")
-    elif "money" in q or "sell" in q:
-        st.write("**Answer:** Sell on WhatsApp. Post 1 TikTok video daily. Teach what you know.")
-    elif "safe" in q or "scam" in q:
-        st.write("**Answer:** Never share password. Don't click strange links.")
-    elif "sunnah" in q or "prophet" in q:
-        st.write("**Answer:** Smile, start with Bismillah, use Miswak, eat with right hand.")
+choice = st.selectbox("Choose Lesson...", ["BUKHARI HADITH", "QURAN TEACHER", "DEEN TEACHER", "INTERNET GURU"])
+
+if choice == "BUKHARI HADITH":
+    st.header("Sahih Al-Bukhari - All Hadith")
+    st.write("7,563 Hadith. Search or press Next.")
+
+    # Load Bukhari once
+    if "bukhari" not in st.session_state:
+        with st.spinner("Loading all Bukhari..."):
+            url = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.json"
+            data = requests.get(url).json()
+            st.session_state.bukhari = data["hadiths"]
+    all_hadith = st.session_state.bukhari
+
+    search = st.text_input("Search Hadith... Example: prayer, patience, kindness")
+    if search:
+        results = [h for h in all_hadith if search.lower() in h["text"].lower()]
     else:
-        st.write("**Answer:** Good question. Ask me about Mulk, Salah, Quran, Money, Safety, Sunnah, or People.")
+        results = all_hadith
 
-choice = st.selectbox("Choose Lesson...", ["QURAN TEACHER", "DEEN TEACHER", "INTERNET GURU"])
+    st.write(f"Found: {len(results)} Hadith")
 
-if choice == "QURAN TEACHER":
+    if "num" not in st.session_state:
+        st.session_state.num = 0
+    col1, col2 = st.columns(2)
+    if col1.button("Previous"):
+        st.session_state.num = max(0, st.session_state.num - 1)
+    if col2.button("Next Hadith"):
+        st.session_state.num = min(len(results)-1, st.session_state.num + 1)
+
+    if results:
+        h = results[st.session_state.num]
+        st.write(f"**Hadith No: {h['hadithnumber']}**")
+        st.write(h["text"])
+        st.write("---")
+        st.write("Narrated by: Bukhari")
+
+elif choice == "QURAN TEACHER":
     st.header("Learn Quran - See The Letters")
     day = st.selectbox("Choose Day", ["Day 1", "Day 2"])
     if day == "Day 1":
@@ -50,19 +65,15 @@ elif choice == "DEEN TEACHER":
     topic = st.selectbox("Choose Topic", ["Daily Heart Reminder - Don't Chase", "Suratul Mulk", "5 Common Errors in Salah", "Sunnah of The Prophet"])
     if topic == "Daily Heart Reminder - Don't Chase":
         st.write("**By Mufti Menk**")
-        st.write("'You think I care if you don't talk to me?'")
         st.write("1. Silence only exposes the truth.")
         st.write("2. I don't chase, I don't beg, I don't force connections.")
         st.write("3. If you walk away, I take it as Allah's way of clearing my path.")
-        st.write("Lesson: Keep your dignity. Trust Allah. Let people go.")
     elif topic == "Suratul Mulk":
         st.write("**Surah Al-Mulk - Chapter 67 - 30 Verses**")
         st.markdown("# تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ")
         st.write("Tabarakalladhi biyadihil Mulk...")
-        st.write("Meaning: Blessed is He in Whose Hand is the Kingdom.")
         st.write("1. Read it every night before sleep.")
         st.write("2. It protects you from punishment of the grave.")
-        st.write("3. It intercedes for you on Day of Judgement.")
     elif topic == "5 Common Errors in Salah":
         st.write("1. Rushing - Pray slowly.")
         st.write("2. Not covering Awrah properly.")
