@@ -14,20 +14,20 @@ choice = st.selectbox("Choose Lesson...", ["HADITH - KUTUB AL-SITTAH", "QURAN TE
 
 if choice == "HADITH - KUTUB AL-SITTAH":
     st.header("Kutub Al-Sittah - The Six Books")
-    book = st.selectbox("Choose Book", ["Sahih Al-Bukhari", "Sahih Muslim", "Sunan Abu Dawud", "Jami At-Tirmidhi", "Sunan An-Nasa'i", "Sunan Ibn Majah"])
+    book = st.selectbox("Choose Book", ["Sahih Al-Bukhari", "Sahih Muslim", "Sunan Abu Dawud", "Jami At-Tirmidhi", "Sunan An-Nasai", "Sunan Ibn Majah"])
     
     urls = {
         "Sahih Al-Bukhari": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.json",
         "Sahih Muslim": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-muslim.json",
         "Sunan Abu Dawud": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud.json",
         "Jami At-Tirmidhi": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-tirmidhi.json",
-        "Sunan An-Nasa'i": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-nasai.json",
+        "Sunan An-Nasai": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-nasai.json",
         "Sunan Ibn Majah": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-ibnmajah.json",
     }
-    key = book.replace(" ", "_").replace("'", "")
+    key = book.replace(" ", "_")
 
     if key not in st.session_state:
-        with st.spinner(f"Loading {book}..."):
+        with st.spinner("Loading " + book + "..."):
             data = requests.get(urls[book]).json()
             st.session_state[key] = data["hadiths"]
     all_hadith = st.session_state[key]
@@ -38,7 +38,7 @@ if choice == "HADITH - KUTUB AL-SITTAH":
     else:
         results = all_hadith
 
-    st.write(f"Found: {len(results)} Hadith in {book}")
+    st.write("Found: " + str(len(results)) + " Hadith in " + book)
 
     if "num" not in st.session_state:
         st.session_state.num = 0
@@ -50,4 +50,35 @@ if choice == "HADITH - KUTUB AL-SITTAH":
 
     if results:
         h = results[st.session_state.num]
-        st.write(f"**{book} - Hadith No: {h['hadithnumber']}**
+        num = h["hadithnumber"]
+        txt = h["text"]
+        st.write(book + " - Hadith No: " + str(num))
+        st.write(txt)
+        st.write("---")
+
+elif choice == "QURAN TEACHER":
+    st.header("Learn Quran - See The Letters")
+    day = st.selectbox("Choose Day", ["Day 1", "Day 2"])
+    if day == "Day 1":
+        lessons = [("Alif", "ا", "A"), ("Baa", "ب", "B"), ("Taa", "ت", "T"), ("Thaa", "ث", "Th")]
+    else:
+        lessons = [("Jeem", "ج", "J"), ("Haa", "ح", "H - deep"), ("Khaa", "خ", "Kh"), ("Daal", "د", "D")]
+    for eng, arabic, sound in lessons:
+        st.markdown("### " + eng + " - " + arabic)
+        st.markdown("# " + arabic)
+        st.write("Sound: " + sound)
+        st.write("---")
+
+elif choice == "DEEN TEACHER":
+    st.header("Deen Teacher")
+    topic = st.selectbox("Choose Topic", ["Daily Heart Reminder - Don't Chase", "Suratul Mulk", "5 Common Errors in Salah", "Sunnah of The Prophet"])
+    if topic == "Daily Heart Reminder - Don't Chase":
+        st.write("By Mufti Menk")
+        st.write("1. Silence only exposes the truth.")
+        st.write("2. I don't chase, I don't beg, I don't force connections.")
+        st.write("3. If you walk away, I take it as Allah's way of clearing my path.")
+    elif topic == "Suratul Mulk":
+        st.write("Surah Al-Mulk - Chapter 67 - 30 Verses")
+        st.markdown("# تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ")
+        st.write("Tabarakalladhi biyadihil Mulk...")
+        st.write("1. Read it every night
