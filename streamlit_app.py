@@ -10,7 +10,7 @@ name = st.text_input("Assalamu Alaikum, what is your name?")
 if name:
     st.success("Welcome, " + name)
 
-choice = st.selectbox("Choose Lesson", ["HADITH - KUTUB AL-SITTAH", "QURAN TEACHER", "DEEN TEACHER", "INTERNET GURU"])
+choice = st.selectbox("Choose Lesson", ["HADITH - KUTUB AL-SITTAH", "ARABIC COURSE - FROM ALIF TO QURAN", "DEEN TEACHER", "INTERNET GURU"])
 
 if choice == "HADITH - KUTUB AL-SITTAH":
     st.header("Kutub Al-Sittah - The Six Books")
@@ -50,15 +50,68 @@ if choice == "HADITH - KUTUB AL-SITTAH":
         st.write(txt)
         st.write("---")
 
-elif choice == "QURAN TEACHER":
-    st.header("Learn Quran - See The Letters")
-    day = st.selectbox("Choose Day", ["Day 1", "Day 2"])
-    if day == "Day 1":
-        lessons = [("Alif", "A"), ("Baa", "B"), ("Taa", "T"), ("Thaa", "Th")]
+elif choice == "ARABIC COURSE - FROM ALIF TO QURAN":
+    st.header("Arabic Course - From Alif To Quran")
+    st.write("Islamiyya Method - Arewa Style - Easy For Young And Old")
+    level = st.selectbox("Choose Level", ["Level 1 - All Letters Alif To Ya", "Level 2 - Vowels Fatha Kasra Damma", "Level 3 - Sukun Tanween Shadda", "Level 4 - Joining Letters", "Level 5 - Words", "Level 6 - Read Quran"])
+    if level == "Level 1 - All Letters Alif To Ya":
+        st.write("Learn 4 letters per day. Say name, say sound, write it.")
+        letters = [("Alif", "A"), ("Baa", "B"), ("Taa", "T"), ("Thaa", "Th"), ("Jeem", "J"), ("Haa", "H Deep"), ("Khaa", "Kh"), ("Daal", "D"), ("Dhaal", "Dh"), ("Raa", "R"), ("Zaa", "Z"), ("Seen", "S"), ("Sheen", "Sh"), ("Saad", "S Heavy"), ("Daad", "D Heavy"), ("Taa Heavy", "T Heavy"), ("Dhaa Heavy", "Dh Heavy"), ("Ain", "A Deep"), ("Ghain", "Gh"), ("Faa", "F"), ("Qaaf", "Q"), ("Kaaf", "K"), ("Laam", "L"), ("Meem", "M"), ("Noon", "N"), ("Waw", "W"), ("Haa", "H Light"), ("Hamza", "A Stop"), ("Yaa", "Y")]
+        for eng, sound in letters:
+            st.write(eng + " - Sound: " + sound)
+        st.write("Practice: Read Alif Baa Taa Thaa 10 times every morning.")
+    elif level == "Level 2 - Vowels Fatha Kasra Damma":
+        st.write("Fatha is a small line on top. Sound is A.")
+        st.write("Example: Ba with Fatha is BA. Ta with Fatha is TA.")
+        st.write("Kasra is a small line below. Sound is I.")
+        st.write("Example: Ba with Kasra is BI. Ta with Kasra is TI.")
+        st.write("Damma is a small waw on top. Sound is U.")
+        st.write("Example: Ba with Damma is BU. Ta with Damma is TU.")
+        st.write("Practice: BA BI BU - TA TI TU - JA JI JU")
+    elif level == "Level 3 - Sukun Tanween Shadda":
+        st.write("Sukun means stop. No vowel. Example: AB - AT - AL")
+        st.write("Tanween means double vowel. AN IN UN.")
+        st.write("Example: Ba with Tanween is BAN BIN BUN")
+        st.write("Shadda means double letter. Hold it strong.")
+        st.write("Example: ABBA - AMMA - ALLAH")
+        st.write("Practice: Read slowly, do not rush.")
+    elif level == "Level 4 - Joining Letters":
+        st.write("Arabic letters join. Learn this rule first.")
+        st.write("6 letters NEVER join to the next letter: Alif, Daal, Dhaal, Raa, Zaa, Waw")
+        st.write("All other letters join.")
+        st.write("---")
+        st.write("Join 2 Letters:")
+        st.write("Baa plus Baa is BAB")
+        st.write("Jeem plus Meem is JAM")
+        st.write("Kaa plus Taa is KAT")
+        st.write("---")
+        st.write("Join 3 Letters:")
+        st.write("Kaa plus Taa plus Baa is KATABA - He wrote")
+        st.write("Qaa plus Raa plus A is QARA A - He read")
+        st.write("Saa plus Maa plus A is SAMA A - He listened")
+        st.write("Practice: Join 5 new words every day.")
+    elif level == "Level 5 - Words":
+        st.write("Now read full words:")
+        st.write("1. KITAAB - Book")
+        st.write("2. QAALAM - Pen")
+        st.write("3. MASJID - Mosque")
+        st.write("4. MADRASA - School")
+        st.write("5. USTAAZ - Teacher")
+        st.write("6. SALAAM - Peace")
+        st.write("7. NOOR - Light")
+        st.write("8. QURAN - Quran")
+        st.write("Practice: Read each word, say meaning.")
     else:
-        lessons = [("Jeem", "J"), ("Haa", "H"), ("Khaa", "Kh"), ("Daal", "D")]
-    for eng, sound in lessons:
-        st.write(eng + " - Sound: " + sound)
+        st.write("You are ready for Quran now.")
+        st.write("Start with Al-Fatiha, verse by verse.")
+        st.write("1. Bismillahir Rahmanir Raheem")
+        st.write("2. Alhamdu Lillahi Rabbil Alameen")
+        st.write("3. Ar Rahmanir Raheem")
+        st.write("4. Maliki Yawmid Deen")
+        st.write("5. Iyyaka Na Budu Wa Iyyaka Nastaeen")
+        st.write("6. Ihdinas Siratal Mustaqeem")
+        st.write("7. Siratal Ladheena An Amta Alaihim")
+        st.write("Practice: Read 1 verse 10 times, then next verse.")
 
 elif choice == "DEEN TEACHER":
     st.header("Deen Teacher")
@@ -66,23 +119,10 @@ elif choice == "DEEN TEACHER":
     if topic == "Night Dhikr Before Sleep":
         st.write("NIGHT DHIKR BEFORE SLEEP")
         st.write("For Anyone Who Has A Problem And Wants Allah To Solve It")
-        st.write("---")
-        st.write("THE DHIKR")
         st.write("Subhanallah - 33 times")
         st.write("Alhamdulillah - 33 times")
         st.write("Allahu Akbar - 33 times")
-        st.write("---")
-        st.write("HOW TO DO IT")
-        st.write("1. Make Wudu before sleep.")
-        st.write("2. Lie on your right side.")
-        st.write("3. Say the Dhikr above with your heart present.")
-        st.write("4. Then make dua for what you need.")
-        st.write("5. Sleep with trust in Allah.")
-        st.write("---")
-        st.write("WHY IT WORKS")
-        st.write("This Dhikr was taught by the Prophet to his daughter Fatima.")
-        st.write("It brings strength, peace, and closeness to Allah.")
-        st.write("Allah answers the one who remembers Him before sleep.")
+        st.write("Then make dua for what you need. Allah will provide it.")
     elif topic == "How The Prophet Prayed - Full Guide":
         st.write("Pray As The Prophet Prayed")
         part = st.selectbox("Choose Position", ["1. Before Salah", "2. Takbir - Allahu Akbar", "3. Qiyam - Standing", "4. Ruku - Bowing", "5. Sujood - Prostration", "6. Sitting - Tashahhud", "7. Salam - Ending"])
@@ -90,13 +130,10 @@ elif choice == "DEEN TEACHER":
             st.write("1. Make Wudu properly, wash all parts.")
             st.write("2. Wear clean clothes, cover Awrah.")
             st.write("3. Face Qibla, stand straight, feet apart.")
-            st.write("4. Make intention in your heart, do not say it loud.")
         elif part == "2. Takbir - Allahu Akbar":
             st.write("1. Raise hands to shoulders OR to ears - both are from Sunnah.")
             st.write("2. Fingers open, not too tight, not too wide.")
-            st.write("3. Palms facing Qibla.")
-            st.write("4. Say Allahu Akbar clearly, not too fast.")
-            st.write("5. Then place right hand over left hand on chest.")
+            st.write("3. Say Allahu Akbar clearly, not too fast.")
         elif part == "3. Qiyam - Standing":
             st.write("1. Stand straight, do not lean.")
             st.write("2. Right hand over left on chest.")
@@ -105,12 +142,10 @@ elif choice == "DEEN TEACHER":
             st.write("1. Say Allahu Akbar and go to Ruku.")
             st.write("2. Hands on knees, fingers spread.")
             st.write("3. Back straight like a flat table.")
-            st.write("4. Say Subhana Rabbiyal Adheem 3 times, slowly.")
         elif part == "5. Sujood - Prostration":
             st.write("1. Say Allahu Akbar and go down.")
             st.write("2. 7 parts touch ground: forehead plus nose, 2 palms, 2 knees, 2 toes.")
             st.write("3. Elbows raised off ground, not flat like a dog.")
-            st.write("4. Say Subhana Rabbiyal Ala 3 times, slowly.")
         elif part == "6. Sitting - Tashahhud":
             st.write("1. For first Tashahhud: sit on left foot, right foot upright.")
             st.write("2. For last Tashahhud: sit on ground, left foot under right leg.")
@@ -122,7 +157,6 @@ elif choice == "DEEN TEACHER":
         st.write("30 Common Errors in Salah")
         st.write("1. Praying without Wudu. 2. Rushing. 3. Not saying Takbeer clearly.")
         st.write("4. Looking around. 5. Not covering Awrah. 6. Back not straight in Ruku.")
-        st.write("7. Nose not touching ground in Sujood. 8. Elbows on ground. 9. Moving too much.")
     elif topic == "Daily Heart Reminder":
         st.write("By Mufti Menk")
         st.write("1. Silence only exposes the truth.")
