@@ -111,41 +111,58 @@ elif idx == 4:
 
 elif idx == 5:
     st.header(options[5])
-    st.write("Kutub Al-Sittah - 6 Books")
+    st.write("Kutub Al-Sittah - 6 Books - English + Arabic")
     book = st.selectbox("Choose Book", ["Sahih Al-Bukhari", "Sahih Muslim", "Sunan Abu Dawud", "Jami At-Tirmidhi", "Sunan An-Nasai", "Sunan Ibn Majah"])
     st.write("Book: " + book)
     st.write("---")
-    # HADITH NUMBER SEARCH - NEW
     st.subheader("Search By Hadith Number")
-    st.write("Type Hadith number, example: 1, 2, 10, 100")
     hadith_number = st.text_input("Hadith Number - Type Number Here")
     search_btn = st.button("Search Hadith")
-    # Small Hadith database - we will grow it together
     HADITH_DB = {
-        "Sahih Al-Bukhari": {"1": "Actions are by intentions, and every person will have only what they intended.", "2": "Islam is built on five: Testimony, Prayer, Zakat, Hajj, Fasting.", "7": "The best of you is the one who learns Quran and teaches it."},
-        "Sahih Muslim": {"1": "Actions are by intentions.", "10": "None of you truly believes until he loves for his brother what he loves for himself.", "100": "Purity is half of faith, and Alhamdulillah fills the scale."},
-        "Sunan Abu Dawud": {"1": "Actions are by intentions.", "2": "Prayer is the pillar of religion."},
-        "Jami At-Tirmidhi": {"1": "The best of you is the one who learns Quran and teaches it."},
-        "Sunan An-Nasai": {"1": "Actions are by intentions."},
-        "Sunan Ibn Majah": {"1": "Seeking knowledge is obligatory on every Muslim."}
+        "Sahih Al-Bukhari": {
+            "1": ("Actions are by intentions, and every person will have only what they intended.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى"),
+            "2": ("Islam is built on five: Testimony that there is no god but Allah and Muhammad is His Messenger, Prayer, Zakat, Hajj, Fasting.", "بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ"),
+            "7": ("The best of you is the one who learns Quran and teaches it.", "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ")
+        },
+        "Sahih Muslim": {
+            "1": ("Actions are by intentions.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"),
+            "10": ("None of you truly believes until he loves for his brother what he loves for himself.", "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ"),
+            "100": ("Purity is half of faith, and Alhamdulillah fills the scale.", "الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ")
+        },
+        "Sunan Abu Dawud": {
+            "1": ("Actions are by intentions.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"),
+            "2": ("Prayer is the pillar of religion.", "الصَّلَاةُ عِمَادُ الدِّينِ")
+        },
+        "Jami At-Tirmidhi": {
+            "1": ("The best of you is the one who learns Quran and teaches it.", "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ")
+        },
+        "Sunan An-Nasai": {
+            "1": ("Actions are by intentions.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ")
+        },
+        "Sunan Ibn Majah": {
+            "1": ("Seeking knowledge is obligatory on every Muslim.", "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ")
+        }
     }
     if search_btn:
         if hadith_number:
             found = HADITH_DB.get(book, {}).get(hadith_number.strip())
             if found:
                 st.success("Found - " + book + " Hadith No " + hadith_number)
-                st.write(found)
-                st.write("Arabic: Ask me for Arabic text, I will add it.")
+                st.write("English:")
+                st.write(found[0])
+                st.write("Arabic:")
+                st.markdown("# " + found[1])
             else:
                 st.write("Hadith No " + hadith_number + " in " + book + " is not yet in the app.")
-                st.write("I will add it for you. Type your question below and I will bring the full Hadith.")
-                st.write("Tip: Try 1, 2, 7 for Bukhari, 1, 10, 100 for Muslim - those are already inside.")
+                st.write("Tell me the Hadith, I will add English + Arabic for you.")
         else:
             st.write("Please type a number first, example: 1")
     st.write("---")
-    st.write("Or browse popular Hadith:")
-    st.write("Hadith: Actions are by intentions.")
-    st.write("Hadith: The best of you is the one who learns Quran and teaches it.")
+    st.write("Popular Hadith:")
+    st.write("Actions are by intentions.")
+    st.markdown("# إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ")
+    st.write("The best of you is the one who learns Quran and teaches it.")
+    st.markdown("# خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ")
     st.write("---")
     q = st.text_input("Your Hadith question")
     if q:
