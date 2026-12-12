@@ -1,160 +1,129 @@
 import streamlit as st
-import requests
+import math
 
 st.set_page_config(page_title="SMI ENTERPRISES", page_icon="🕌")
 st.title("SMI ENTERPRISES - SMI AI")
-st.write("Deen plus Quran Teacher plus Internet Guru plus Kutub Al-Sittah plus Places Near You")
-st.write("By Suleiman, For The Ummah")
+st.write("By Suleiman, For The Ummah - Kaduna, Nigeria")
 
-name = st.text_input("Assalamu Alaikum, what is your name?")
-if name:
-    st.success("Welcome, " + name)
+choice = st.selectbox("Choose", ["MY WORK NOTEBOOK - Voice + Draw + Measure", "WELDING DOCTOR", "FENCE CALCULATOR", "NIGERIAN DESIGNS", "HADITH", "ARABIC COURSE", "DEEN TEACHER", "SMI PLACES"])
 
-choice = st.selectbox("Choose Lesson", ["HADITH - KUTUB AL-SITTAH", "ARABIC COURSE - FROM ALIF TO QURAN", "DEEN TEACHER", "INTERNET GURU", "SMI PLACES - FIND NEAR YOU"])
+if choice == "MY WORK NOTEBOOK - Voice + Draw + Measure":
+    st.header("My Work Notebook")
+    if "jobs" not in st.session_state:
+        st.session_state.jobs = []
 
-if choice == "SMI PLACES - FIND NEAR YOU":
-    st.header("SMI Places - Find Near You")
-    st.write("Made by people, not only Google. If you know a place, add it.")
-    if "places" not in st.session_state:
-        st.session_state.places = [
-            {"name": "Suleiman Welding Shop", "type": "Welding", "area": "Abuja", "desc": "Welding and fabrication, gate, windows, iron work"},
-            {"name": "Mama Okra Shop", "type": "Food - Okra", "area": "Abuja", "desc": "Fresh okra, pepper, vegetables every morning"},
-            {"name": "Electrode Shop", "type": "Welding Materials", "area": "Abuja", "desc": "Electrode, welding rods, grinding disc"},
-        ]
-    st.write("---")
-    st.subheader("1. Search A Place")
-    search_place = st.text_input("What are you looking for? Example: welding, okra, electrode")
-    area_search = st.text_input("Your area? Example: Abuja, Gwagwalada, Kubwa")
-    if search_place:
-        found = [p for p in st.session_state.places if search_place.lower() in p["name"].lower() or search_place.lower() in p["type"].lower() or search_place.lower() in p["desc"].lower()]
-        st.write("Found: " + str(len(found)))
-        for p in found:
-            st.write("Name: " + p["name"])
-            st.write("Type: " + p["type"])
-            st.write("Area: " + p["area"])
-            st.write("Info: " + p["desc"])
-            st.write("---")
+    customer = st.text_input("Customer name - Example: Mallam Musa")
+    phone = st.text_input("Customer phone")
+    job_type = st.selectbox("What work?", ["Door", "Gate", "Fence", "Square Box", "Window Protector", "Other"])
+
+    st.subheader("1. Talk - Voice Note")
+    voice = st.audio_input("Record Voice Note - Tell me what customer wants")
+    if voice:
+        st.audio(voice)
+        st.write("Voice saved.")
+
+    st.subheader("2. Type - Length and Width")
+    length = st.number_input("Length in Feet", min_value=1.0, value=7.0)
+    width = st.number_input("Width in Feet", min_value=1.0, value=4.0)
+    height = st.number_input("Height in Feet", min_value=1.0, value=5.0)
+    st.write("You wrote: " + str(length) + "ft x " + str(width) + "ft, Height " + str(height) + "ft")
+
+    st.subheader("3. Draw - Choose View")
+    view = st.selectbox("Which view do you want to draw?", ["FRONT VIEW Only", "SIDE VIEW Only", "BOTH VIEWS - Front + Side"])
+
+    if view == "FRONT VIEW Only":
+        st.write("FRONT VIEW - Draw what you see from front.")
+        st.write("Example: Door from front - you see height and width.")
+        st.write("Write meters: Height on side, Width on top.")
+        front_photo = st.camera_input("Snap Your FRONT VIEW Drawing")
+        if front_photo:
+            st.image(front_photo)
+            st.write("Front View saved.")
+        try:
+            from streamlit_drawable_canvas import st_canvas
+            st.write("Or draw Front View on screen:")
+            canvas_front = st_canvas(fill_color="rgba(255, 165, 0, 0.3)", stroke_width=3, stroke_color="#000000", background_color="#ffffff", height=300, width=400, drawing_mode="freedraw", key="front_canvas")
+        except:
+            st.write("Use Snap above for now.")
+
+    elif view == "SIDE VIEW Only":
+        st.write("SIDE VIEW - Draw what you see from side.")
+        st.write("Example: Square box from side - you see depth and height.")
+        st.write("Write meters: Depth on side, Height on top.")
+        side_photo = st.camera_input("Snap Your SIDE VIEW Drawing")
+        if side_photo:
+            st.image(side_photo)
+            st.write("Side View saved.")
+        try:
+            from streamlit_drawable_canvas import st_canvas
+            st.write("Or draw Side View on screen:")
+            canvas_side = st_canvas(fill_color="rgba(0, 200, 0, 0.3)", stroke_width=3, stroke_color="#000000", background_color="#ffffff", height=300, width=400, drawing_mode="freedraw", key="side_canvas")
+        except:
+            st.write("Use Snap above for now.")
+
     else:
-        st.write("All Places:")
-        for p in st.session_state.places:
-            st.write("Name: " + p["name"])
-            st.write("Type: " + p["type"])
-            st.write("Area: " + p["area"])
-            st.write("Info: " + p["desc"])
-            st.write("---")
-    st.write("---")
-    st.subheader("2. Add A New Place - Use Your Phone Location")
-    st.write("Go to the place, snap picture, add it here.")
-    st.write("For location: Open Google Maps on your phone, copy the area name, paste here. Example: Kubwa, Abuja")
-    new_name = st.text_input("Name of Place")
-    new_type = st.selectbox("Type", ["Welding", "Welding Materials", "Food - Okra", "Food - Market", "Tailor", "Mechanic", "Pharmacy", "Mosque", "School", "Other"])
-    new_area = st.text_input("Area / Location - Example: Kubwa, Abuja")
-    new_desc = st.text_area("What do they sell or do there?")
-    photo = st.camera_input("Snap Picture of The Place")
-    if photo:
-        st.image(photo)
-    if st.button("Add This Place"):
-        if new_name and new_area:
-            st.session_state.places.append({"name": new_name, "type": new_type, "area": new_area, "desc": new_desc})
-            st.success("Added! Now people can find " + new_name)
+        st.write("BOTH VIEWS - Front + Side Together")
+        st.write("Left = FRONT VIEW, Right = SIDE VIEW")
+        st.write("Good for Square Box, Gate, Door that is sloppy.")
+        col1, col2 = st.columns(2)
+        with col1:
+            st.write("FRONT VIEW")
+            st.write("Height: " + str(height) + "ft, Width: " + str(width) + "ft")
+            front_both = st.camera_input("Snap FRONT VIEW")
+            if front_both:
+                st.image(front_both)
+        with col2:
+            st.write("SIDE VIEW")
+            st.write("Height: " + str(height) + "ft, Depth: " + str(length) + "ft")
+            side_both = st.camera_input("Snap SIDE VIEW")
+            if side_both:
+                st.image(side_both)
+        try:
+            from streamlit_drawable_canvas import st_canvas
+            st.write("Or draw Both on screen:")
+            colA, colB = st.columns(2)
+            with colA:
+                st.write("Draw Front Here")
+                c1 = st_canvas(fill_color="rgba(255, 165, 0, 0.3)", stroke_width=3, stroke_color="#000000", background_color="#ffffff", height=250, width=300, drawing_mode="freedraw", key="both_front")
+            with colB:
+                st.write("Draw Side Here")
+                c2 = st_canvas(fill_color="rgba(0, 200, 0, 0.3)", stroke_width=3, stroke_color="#000000", background_color="#ffffff", height=250, width=300, drawing_mode="freedraw", key="both_side")
+        except:
+            st.write("Use Snap above for now.")
+
+    st.subheader("4. Write Note")
+    note = st.text_area("Write anything - Example: Customer wants black + gold, delivery Friday")
+    if st.button("Save This Job"):
+        if customer:
+            st.session_state.jobs.append({"customer": customer, "type": job_type, "view": view, "length": length, "width": width, "height": height, "note": note})
+            st.success("Saved! Job for " + customer + " - " + view)
         else:
-            st.write("Please write Name and Area first.")
-
-elif choice == "HADITH - KUTUB AL-SITTAH":
-    st.header("Kutub Al-Sittah - The Six Books")
-    book = st.selectbox("Choose Book", ["Sahih Al-Bukhari", "Sahih Muslim", "Sunan Abu Dawud", "Jami At-Tirmidhi", "Sunan An-Nasai", "Sunan Ibn Majah"])
-    urls = {
-        "Sahih Al-Bukhari": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.json",
-        "Sahih Muslim": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-muslim.json",
-        "Sunan Abu Dawud": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud.json",
-        "Jami At-Tirmidhi": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-tirmidhi.json",
-        "Sunan An-Nasai": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-nasai.json",
-        "Sunan Ibn Majah": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-ibnmajah.json",
-    }
-    key = book.replace(" ", "_")
-    if key not in st.session_state:
-        with st.spinner("Loading " + book):
-            data = requests.get(urls[book]).json()
-            st.session_state[key] = data["hadiths"]
-    all_hadith = st.session_state[key]
-    search = st.text_input("Search Hadith")
-    if search:
-        results = [h for h in all_hadith if search.lower() in h["text"].lower()]
-    else:
-        results = all_hadith
-    st.write("Found: " + str(len(results)) + " Hadith in " + book)
-    if "num" not in st.session_state:
-        st.session_state.num = 0
-    col1, col2 = st.columns(2)
-    if col1.button("Previous"):
-        st.session_state.num = max(0, st.session_state.num - 1)
-    if col2.button("Next Hadith"):
-        st.session_state.num = min(len(results)-1, st.session_state.num + 1)
-    if results:
-        h = results[st.session_state.num]
-        st.write(book + " - Hadith No: " + str(h["hadithnumber"]))
-        st.write(h["text"])
+            st.write("Please write customer name first.")
+    st.write("---")
+    st.subheader("My Saved Jobs")
+    for j in st.session_state.jobs:
+        st.write(j["customer"] + " - " + j["type"] + " - " + j["view"] + " - " + str(j["length"]) + "ft x " + str(j["width"]) + "ft x " + str(j["height"]) + "ft")
+        st.write("Note: " + j["note"])
         st.write("---")
 
-elif choice == "ARABIC COURSE - FROM ALIF TO QURAN":
-    st.header("Arabic Course - From Alif To Quran")
-    level = st.selectbox("Choose Level", ["Level 1 - All Letters Alif To Ya", "Level 2 - Vowels Fatha Kasra Damma", "Level 3 - Sukun Tanween Shadda", "Level 4 - Joining Letters - 2 and 3 Letter Words", "Level 5 - Words - Boy Cat Dog", "Level 6 - Read Quran"])
-    if level == "Level 1 - All Letters Alif To Ya":
-        letters = [("Alif", "ا", "A"), ("Baa", "ب", "B"), ("Taa", "ت", "T"), ("Thaa", "ث", "Th"), ("Jeem", "ج", "J"), ("Haa", "ح", "H Deep"), ("Khaa", "خ", "Kh"), ("Daal", "د", "D"), ("Dhaal", "ذ", "Dh"), ("Raa", "ر", "R"), ("Zaa", "ز", "Z"), ("Seen", "س", "S"), ("Sheen", "ش", "Sh"), ("Saad", "ص", "S Heavy"), ("Daad", "ض", "D Heavy"), ("Taa", "ط", "T Heavy"), ("Dhaa", "ظ", "Dh Heavy"), ("Ain", "ع", "A Deep"), ("Ghain", "غ", "Gh"), ("Faa", "ف", "F"), ("Qaaf", "ق", "Q"), ("Kaaf", "ك", "K"), ("Laam", "ل", "L"), ("Meem", "م", "M"), ("Noon", "ن", "N"), ("Waw", "و", "W"), ("Haa", "ه", "H Light"), ("Yaa", "ي", "Y")]
-        for eng, arabic, sound in letters:
-            st.markdown("### " + eng + " - " + arabic)
-            st.markdown("# " + arabic)
-            st.write("Sound: " + sound)
-            st.write("---")
-    elif level == "Level 2 - Vowels Fatha Kasra Damma":
-        st.markdown("# بَ - BA")
-        st.markdown("# بِ - BI")
-        st.markdown("# بُ - BU")
-    elif level == "Level 3 - Sukun Tanween Shadda":
-        st.markdown("# أَبْ - AB")
-        st.markdown("# بًا - BAN")
-        st.markdown("# أَللَّه - ALLAH")
-    elif level == "Level 4 - Joining Letters - 2 and 3 Letter Words":
-        st.markdown("# بَاب - BAAB - Door")
-        st.markdown("# نُور - NOOR - Light")
-        st.markdown("# كَتَبَ - KATABA - He wrote")
-    elif level == "Level 5 - Words - Boy Cat Dog":
-        st.markdown("# وَلَد - WALAD - A Boy")
-        st.markdown("# قِطّ - QITT - A Cat")
-        st.markdown("# كَلْب - KALB - A Dog")
-    else:
-        st.write("Start with Al-Fatiha")
-        st.write("1. Bismillahir Rahmanir Raheem")
-        st.write("2. Alhamdu Lillahi Rabbil Alameen")
+elif choice == "WELDING DOCTOR":
+    st.header("Welding Doctor")
+    st.write("Snap broken door, I tell you fix.")
+    problem = st.selectbox("Problem?", ["Door hinge loose", "Gate bending", "Joint cracked", "Rust"])
+    photo = st.camera_input("Snap Broken Place")
+    if photo:
+        st.image(photo)
+    if st.button("Diagnose"):
+        st.write("Fix: Grind clean, weld slowly, 2 passes. Electrode 2-3 pieces.")
 
-elif choice == "DEEN TEACHER":
-    st.header("Deen Teacher")
-    topic = st.selectbox("Choose Topic", ["Night Dhikr Before Sleep", "How The Prophet Prayed - Full Guide", "Common Errors in Salah - Full List", "Daily Heart Reminder", "Suratul Mulk", "Sunnah of The Prophet"])
-    if topic == "Night Dhikr Before Sleep":
-        st.write("Subhanallah - 33 times")
-        st.write("Alhamdulillah - 33 times")
-        st.write("Allahu Akbar - 33 times")
-    elif topic == "How The Prophet Prayed - Full Guide":
-        st.write("Pray As The Prophet Prayed - Follow steps slowly")
-    elif topic == "Common Errors in Salah - Full List":
-        st.write("1. Praying without Wudu. 2. Rushing. 3. Looking around.")
-    elif topic == "Daily Heart Reminder":
-        st.write("Do not chase, do not beg, do not force connections.")
-    elif topic == "Suratul Mulk":
-        st.write("Surah Al-Mulk - Read every night before sleep.")
-    else:
-        st.write("1. Smile. 2. Start with Bismillah. 3. Use Miswak.")
+elif choice == "FENCE CALCULATOR":
+    st.header("Fence Calculator")
+    length_ft = st.number_input("Length in Feet", min_value=10, value=100)
+    poles = math.ceil(length_ft / 10) + 1
+    st.write("Poles: " + str(poles))
 
-else:
-    st.header("Internet Guru")
-    topic = st.selectbox("Choose Lesson", ["What is The Internet", "How To Stay Safe Online", "How To Make Money Online", "How To Use AI", "How To Create Content"])
-    if topic == "What is The Internet":
-        st.write("Internet is phones plus computers connected.")
-    elif topic == "How To Stay Safe Online":
-        st.write("1. Never share password. 2. Do not click strange links.")
-    elif topic == "How To Make Money Online":
-        st.write("1. Sell on WhatsApp. 2. Post daily. 3. Teach what you know.")
-    elif topic == "How To Use AI":
-        st.write("Ask clear question.")
-    else:
-        st.write("1. Pick 1 topic. 2. Make 1 video a day.")
+elif choice == "NIGERIAN DESIGNS":
+    st.header("Nigerian Designs - Kaduna")
+    st.write("Simple gate, black + gold, strong hinges.")
+
+elif choice ==
