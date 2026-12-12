@@ -15,26 +15,24 @@ if choice == "MY WORK NOTEBOOK":
     phone = st.text_input("Customer phone")
     job_type = st.selectbox("What work", ["Door", "Gate", "Fence", "Square Box", "Window Protector", "Other"])
     st.subheader("1. Talk - Voice Note")
-    voice = st.audio_input("Record Voice Note")
+    st.write("Record voice with your phone recorder, then upload here. No permission problem.")
+    voice = st.file_uploader("Upload Voice Note", type=["mp3", "wav", "ogg", "m4a"])
     if voice:
         st.audio(voice)
     st.subheader("2. Type - Length and Width")
     length = st.number_input("Length in Feet", min_value=1.0, value=7.0)
     width = st.number_input("Width in Feet", min_value=1.0, value=4.0)
     height = st.number_input("Height in Feet", min_value=1.0, value=5.0)
-    st.write("You wrote:")
-    st.write(str(length))
-    st.write(str(width))
     st.subheader("3. Draw - Choose View")
     view = st.selectbox("Which view", ["FRONT VIEW Only", "SIDE VIEW Only", "BOTH VIEWS - Front + Side"])
     if view == "FRONT VIEW Only":
-        st.write("FRONT VIEW - Draw what you see from front")
-        front_photo = st.camera_input("Snap Your FRONT VIEW Drawing")
+        st.write("FRONT VIEW - Draw on paper, snap with phone camera, upload here")
+        front_photo = st.file_uploader("Upload FRONT VIEW Drawing", type=["jpg", "png", "jpeg"])
         if front_photo:
             st.image(front_photo)
     elif view == "SIDE VIEW Only":
-        st.write("SIDE VIEW - Draw what you see from side")
-        side_photo = st.camera_input("Snap Your SIDE VIEW Drawing")
+        st.write("SIDE VIEW - Draw on paper, snap with phone camera, upload here")
+        side_photo = st.file_uploader("Upload SIDE VIEW Drawing", type=["jpg", "png", "jpeg"])
         if side_photo:
             st.image(side_photo)
     else:
@@ -42,12 +40,12 @@ if choice == "MY WORK NOTEBOOK":
         col1, col2 = st.columns(2)
         with col1:
             st.write("FRONT VIEW")
-            front_both = st.camera_input("Snap FRONT VIEW")
+            front_both = st.file_uploader("Upload FRONT VIEW", type=["jpg", "png", "jpeg"], key="front")
             if front_both:
                 st.image(front_both)
         with col2:
             st.write("SIDE VIEW")
-            side_both = st.camera_input("Snap SIDE VIEW")
+            side_both = st.file_uploader("Upload SIDE VIEW", type=["jpg", "png", "jpeg"], key="side")
             if side_both:
                 st.image(side_both)
     st.subheader("4. Write Note")
@@ -68,7 +66,8 @@ if choice == "MY WORK NOTEBOOK":
 elif choice == "WELDING DOCTOR":
     st.header("Welding Doctor")
     problem = st.selectbox("Problem", ["Door hinge loose", "Gate bending", "Joint cracked", "Rust"])
-    photo = st.camera_input("Snap Broken Place")
+    st.write("Snap broken place with your phone camera, then upload here")
+    photo = st.file_uploader("Upload Picture of Broken Place", type=["jpg", "png", "jpeg"])
     if photo:
         st.image(photo)
     if st.button("Diagnose"):
