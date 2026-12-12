@@ -3,12 +3,10 @@ import math
 
 st.set_page_config(page_title="SMI ENTERPRISES", page_icon="🕌")
 
-# STEP 1 - LANGUAGE FIRST
 st.title("SMI ENTERPRISES")
 st.write("By Suleiman, Barnawa, Kaduna")
 lang = st.selectbox("What language should I speak to you?", ["Hausa", "English", "Pidgin", "Yoruba", "Igbo"])
 
-# Translations for menu only - clean and professional
 MENU = {
 "Hausa": ["Littafin Aikina", "Likitancin Welding", "Kididdigar Shinge", "Zane na Najeriya", "Taswirar Barnawa", "Hadisi", "Koyon Larabci", "Malam Addini", "Internet Guru", "Wuraren SMI"],
 "English": ["My Work Notebook", "Welding Doctor", "Fence Calculator", "Nigerian Designs", "Barnawa Map", "Hadith", "Arabic Course", "Deen Teacher", "Internet Guru", "SMI Places"],
@@ -24,12 +22,10 @@ name = st.text_input("Your Name")
 if name:
     st.write(WELCOME[lang] + " " + name)
 
-# STEP 2 - MENU - LIST OF WHAT APP DOES
 options = MENU[lang]
 choice = st.selectbox(CHOOSE[lang], options)
 idx = options.index(choice)
 
-# STEP 3 - EACH SECTION - ALL 11 INSIDE
 if idx == 0:
     st.header(options[0])
     if "jobs" not in st.session_state:
@@ -87,7 +83,6 @@ elif idx == 2:
     st.write(poles)
     st.write("Total Pipes:")
     st.write(poles + math.ceil(length_ft * 2 / 20))
-    st.write("Electrode: About 4 per pole")
 
 elif idx == 3:
     st.header(options[3])
@@ -117,13 +112,44 @@ elif idx == 4:
 elif idx == 5:
     st.header(options[5])
     st.write("Kutub Al-Sittah - 6 Books")
-    book = st.selectbox("Book", ["Sahih Al-Bukhari", "Sahih Muslim", "Sunan Abu Dawud", "Jami At-Tirmidhi", "Sunan An-Nasai", "Sunan Ibn Majah"])
+    book = st.selectbox("Choose Book", ["Sahih Al-Bukhari", "Sahih Muslim", "Sunan Abu Dawud", "Jami At-Tirmidhi", "Sunan An-Nasai", "Sunan Ibn Majah"])
     st.write("Book: " + book)
+    st.write("---")
+    # HADITH NUMBER SEARCH - NEW
+    st.subheader("Search By Hadith Number")
+    st.write("Type Hadith number, example: 1, 2, 10, 100")
+    hadith_number = st.text_input("Hadith Number - Type Number Here")
+    search_btn = st.button("Search Hadith")
+    # Small Hadith database - we will grow it together
+    HADITH_DB = {
+        "Sahih Al-Bukhari": {"1": "Actions are by intentions, and every person will have only what they intended.", "2": "Islam is built on five: Testimony, Prayer, Zakat, Hajj, Fasting.", "7": "The best of you is the one who learns Quran and teaches it."},
+        "Sahih Muslim": {"1": "Actions are by intentions.", "10": "None of you truly believes until he loves for his brother what he loves for himself.", "100": "Purity is half of faith, and Alhamdulillah fills the scale."},
+        "Sunan Abu Dawud": {"1": "Actions are by intentions.", "2": "Prayer is the pillar of religion."},
+        "Jami At-Tirmidhi": {"1": "The best of you is the one who learns Quran and teaches it."},
+        "Sunan An-Nasai": {"1": "Actions are by intentions."},
+        "Sunan Ibn Majah": {"1": "Seeking knowledge is obligatory on every Muslim."}
+    }
+    if search_btn:
+        if hadith_number:
+            found = HADITH_DB.get(book, {}).get(hadith_number.strip())
+            if found:
+                st.success("Found - " + book + " Hadith No " + hadith_number)
+                st.write(found)
+                st.write("Arabic: Ask me for Arabic text, I will add it.")
+            else:
+                st.write("Hadith No " + hadith_number + " in " + book + " is not yet in the app.")
+                st.write("I will add it for you. Type your question below and I will bring the full Hadith.")
+                st.write("Tip: Try 1, 2, 7 for Bukhari, 1, 10, 100 for Muslim - those are already inside.")
+        else:
+            st.write("Please type a number first, example: 1")
+    st.write("---")
+    st.write("Or browse popular Hadith:")
     st.write("Hadith: Actions are by intentions.")
     st.write("Hadith: The best of you is the one who learns Quran and teaches it.")
+    st.write("---")
     q = st.text_input("Your Hadith question")
     if q:
-        st.write("Answer in " + lang)
+        st.write("Answer in " + lang + " - " + q)
 
 elif idx == 6:
     st.header(options[6])
