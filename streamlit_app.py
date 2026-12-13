@@ -120,27 +120,27 @@ elif idx == 5:
     search_btn = st.button("Search Hadith")
     HADITH_DB = {
         "Sahih Al-Bukhari": {
-            "1": ("Actions are by intentions, and every person will have only what they intended.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى"),
-            "2": ("Islam is built on five: Testimony that there is no god but Allah and Muhammad is His Messenger, Prayer, Zakat, Hajj, Fasting.", "بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ"),
-            "7": ("The best of you is the one who learns Quran and teaches it.", "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ")
+            "1": ("Actions are by intentions, and every person will have only what they intended.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ", "Allah looks at your heart, not just your action. If your intention is for Allah, you get reward. If it is for show, you get nothing. Example: If you weld a gate to help people and please Allah, it is ibadah. If you do it only to show off, you lose reward."),
+            "2": ("Islam is built on five: Testimony, Prayer, Zakat, Hajj, Fasting.", "بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ", "Islam stands on 5 pillars like a house stands on pillars. If you remove one, the house falls. First is Shahada, then Salah, Zakat, Hajj, Fasting. Start with Salah, never leave it."),
+            "7": ("The best of you is the one who learns Quran and teaches it.", "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", "The best person is not the richest, it is the one who learns Quran and teaches others. If you learn one Surah and teach your sister, you are among the best.")
         },
         "Sahih Muslim": {
-            "1": ("Actions are by intentions.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"),
-            "10": ("None of you truly believes until he loves for his brother what he loves for himself.", "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ"),
-            "100": ("Purity is half of faith, and Alhamdulillah fills the scale.", "الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ")
+            "1": ("Actions are by intentions.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ", "Before you do anything, fix your heart. Ask: Am I doing this for Allah?"),
+            "10": ("None of you truly believes until he loves for his brother what he loves for himself.", "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ", "True faith means you want good for others like you want for yourself. If you want a good job, pray your brother gets a good job too. Do not be jealous. Jealousy spoils your heart."),
+            "100": ("Purity is half of faith, and Alhamdulillah fills the scale.", "الطُّهُورُ شَطْرُ الْإِيمَانِ", "Cleanliness is half of Islam. Keep your body, clothes, shop, and heart clean. Say Alhamdulillah always, it is heavy on the scale on Judgement Day.")
         },
         "Sunan Abu Dawud": {
-            "1": ("Actions are by intentions.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"),
-            "2": ("Prayer is the pillar of religion.", "الصَّلَاةُ عِمَادُ الدِّينِ")
+            "1": ("Actions are by intentions.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ", "Your intention decides your reward."),
+            "2": ("Prayer is the pillar of religion.", "الصَّلَاةُ عِمَادُ الدِّينِ", "Salah is like the pillar holding a roof. Without pillar, roof falls. Without Salah, Deen falls. Never leave Salah for work.")
         },
         "Jami At-Tirmidhi": {
-            "1": ("The best of you is the one who learns Quran and teaches it.", "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ")
+            "1": ("The best of you is the one who learns Quran and teaches it.", "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", "Learn and teach. Even one letter is great.")
         },
         "Sunan An-Nasai": {
-            "1": ("Actions are by intentions.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ")
+            "1": ("Actions are by intentions.", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ", "Fix your intention first.")
         },
         "Sunan Ibn Majah": {
-            "1": ("Seeking knowledge is obligatory on every Muslim.", "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ")
+            "1": ("Seeking knowledge is obligatory on every Muslim.", "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ", "Learning Deen is not optional, it is duty. Every Muslim, man and woman, must learn how to pray, fast, and live as Muslim.")
         }
     }
     if search_btn:
@@ -148,68 +148,46 @@ elif idx == 5:
             found = HADITH_DB.get(book, {}).get(hadith_number.strip())
             if found:
                 st.success("Found - " + book + " Hadith No " + hadith_number)
-                st.write("English:")
+                st.write("1. HADITH - English:")
                 st.write(found[0])
                 st.write("Arabic:")
                 st.markdown("# " + found[1])
+                st.write("2. CLEAR EXPLANATION - What it means for you:")
+                st.write(found[2])
+                st.write("3. WHAT TO DO TODAY:")
+                st.write("Read it 2 times, tell one person today, and do one small action from it.")
             else:
                 st.write("Hadith No " + hadith_number + " in " + book + " is not yet in the app.")
-                st.write("Tell me the Hadith, I will add English + Arabic for you.")
         else:
             st.write("Please type a number first, example: 1")
     st.write("---")
-    st.write("Popular Hadith:")
-    st.write("Actions are by intentions.")
-    st.markdown("# إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ")
-    st.write("The best of you is the one who learns Quran and teaches it.")
-    st.markdown("# خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ")
-    st.write("---")
-    q = st.text_input("Your Hadith question")
-    if q:
-        st.write("Answer in " + lang + " - " + q)
-
-elif idx == 6:
-    st.header(options[6])
-    st.write("From Alif To Quran - For Your Sisters Too")
-    st.write("Lesson 1: Alif, Ba, Ta")
-    st.markdown("# ا - ALIF")
-    st.markdown("# ب - BA")
-    st.markdown("# ت - TA")
-    st.markdown("# ث - THA")
-    st.markdown("# ج - JEEM")
-    st.markdown("# ح - HAA")
-    st.markdown("# خ - KHA")
-    st.markdown("# وَلَد - WALAD - A Boy")
-    st.markdown("# قِطّ - QITT - A Cat")
-    st.markdown("# بَاب - BAAB - Door")
-    st.markdown("# كِتَاب - KITAAB - Book")
-    st.write("Lesson 2: How to join letters")
-    st.write("Lesson 3: Short Surahs")
-    st.markdown("# قُلْ هُوَ اللَّهُ أَحَدٌ - Surah Al-Ikhlas")
-
-elif idx == 7:
-    st.header(options[7])
-    st.write("Deen Teacher - For You And Your Sisters")
-    st.write("1. Salah - 5 Daily Prayers")
-    st.write("2. Night Dhikr - Before Sleep")
-    st.write("3. Suratul Mulk - Read Every Night")
-    st.write("4. Fasting - Monday and Thursday")
-    st.write("5. Good Character - Respect Parents")
-    dhikr = st.selectbox("Dhikr", ["SubhanAllah 33", "Alhamdulillah 33", "Allahu Akbar 33", "Astaghfirullah", "Ayatul Kursi"])
-    st.write("You chose: " + dhikr)
-
-elif idx == 8:
-    st.header(options[8])
-    st.write("Internet Guru - How To Make Money Online")
-    st.write("1. Sell your welding on WhatsApp and Facebook")
-    st.write("2. Show your designs, people will call you")
-    st.write("3. Learn free skills: CapCut, Canva")
-    st.write("4. Never pay for fake money doubling")
-
-else:
-    st.header(options[9])
-    st.write("SMI Places - Barnawa And Kaduna")
-    st.write("Add your welding shop here.")
-    place = st.text_input("Name of Place")
-    if place:
-        st.write("Saved: " + place)
+    st.subheader("Ask a Question - Answer Like The Prophet ﷺ + Clear Explanation")
+    st.write("Ask as people asked him. The app will explain it clearly, like a teacher for you and your sisters.")
+    q = st.text_input("Your Hadith question - Type here")
+    explain = st.checkbox("Explain it clearly for me", value=True)
+    ask_btn = st.button("Ask - Get Prophet's Answer")
+    if ask_btn and q:
+        qq = q.lower()
+        if "parent" in qq or "mother" in qq or "father" in qq or "mama" in qq or "baba" in qq:
+            answer = "The Prophet ﷺ was asked: Who deserves my best company? He said: Your mother, then your mother, then your mother, then your father."
+            arabic = "أُمُّكَ ثُمَّ أُمُّكَ ثُمَّ أُمُّكَ ثُمَّ أَبُوكَ"
+            source = "Sahih Al-Bukhari, Sahih Muslim"
+            expl = "Why mother 3 times? Because mother carried you 9 months, gave birth with pain, breastfed you, and stayed awake at night for you. Father is mentioned once because his struggle is also great, but mother suffered more. This does not mean you forget father. It means you must respect mother extra, and respect father too. Example: If you have 1000 Naira, give your mother first, speak to her softly, never shout. Call her, help her carry load, pray for her."
+            action = "Today: Call your mother, say Salam, ask: Mama, do you need anything? Do one work for her without her asking."
+        elif "anger" in qq or "angry" in qq or "vex" in qq:
+            answer = "A man said: Advise me. The Prophet ﷺ said: Do not become angry. He repeated it: Do not become angry."
+            arabic = "لَا تَغْضَبْ"
+            source = "Sahih Al-Bukhari"
+            expl = "Anger makes you say and do what you will regret. The Prophet ﷺ said do not get angry, because anger is from Shaytan. When you are angry, your heart is hot, your tongue is fast. That is why he said control it. Real strength is not fighting, it is controlling yourself. Example: If a customer insults your welding price, do not shout. Keep quiet, breathe, say Audhubillah."
+            action = "Today: When you feel anger, keep quiet for 10 seconds, sit down, make wudu, do not reply until you are calm."
+        elif "best" in qq and ("deed" in qq or "action" in qq or "work" in qq):
+            answer = "The Prophet ﷺ was asked: What is the best deed? He said: Prayer on its time, then kindness to parents, then striving in the way of Allah."
+            arabic = "الصَّلَاةُ عَلَى وَقْتِهَا، ثُمَّ بِرُّ الْوَالِدَيْنِ"
+            source = "Sahih Al-Bukhari, Sahih Muslim"
+            expl = "Best deed is not big money or big name. First is Salah on time. That means when Adhan calls, you stop welding and pray. Second is kindness to parents. Third is striving for Allah. So if you want to be best, start with these 3, not with showing off."
+            action = "Today: Pray all 5 Salah on time, and do one kind thing for your parents."
+        elif "neighbour" in qq or "neighbor" in qq:
+            answer = "The Prophet ﷺ said: Jibril kept advising me about the neighbour until I thought he would make him an heir."
+            arabic = "مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ"
+            source = "Sahih Al-Bukhari"
+            expl = "Your neighbour is almost like family in Islam. You must not harm him, do not make noise at night, do not block his road, share food with him. In Barnawa, your neighbour is the first person to help
