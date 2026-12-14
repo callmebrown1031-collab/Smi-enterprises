@@ -15,6 +15,22 @@ st.markdown(
     h1, h2, h3, p, label {
         color: white !important;
     }
+    div[data-testid="stButton"] > button {
+        background-color: #1E1E1E !important;
+        color: white !important;
+        border: 1px solid #555555 !important;
+    }
+    div[data-testid="stButton"] > button p {
+        color: white !important;
+    }
+    div[data-testid="stButton"] > button:hover {
+        background-color: #333333 !important;
+        color: white !important;
+    }
+    input, textarea, select {
+        background-color: #1E1E1E !important;
+        color: white !important;
+    }
     </style>
     """,
     unsafe_allow_html=True
