@@ -486,4 +486,108 @@ elif st.session_state.page == "hadith":
             explain = "Want good for others like you want for yourself."
         else:
             answer = "Best of you is one with best character."
-            source = "
+            source = "Sahih Al-Bukhari"
+            explain = "Be honest, kind, do not cheat."
+                    st.success("Answer in the way of the Prophet")
+        st.write("Hadith: " + answer)
+        st.write("Source: " + source)
+        st.write("Clear Explanation: " + explain)
+    st.write("---")
+    st.subheader("3. Explain This Part Vividly")
+    st.write("Type the confusing word here.")
+    st.write("Example: intention, pillar, heir, mercy, soul")
+    confusing = st.text_input("Which part confuses you?")
+    explain_btn = st.button("Explain Vividly For Me")
+    if explain_btn and confusing:
+        cc = confusing.lower()
+        st.write("You asked about: " + confusing)
+        if "intention" in cc:
+            st.write("VIVID - Intention")
+            st.write("Intention is like ENGINE of a car.")
+            st.write("People see car body, that is action.")
+            st.write("People do not see engine, that is intention.")
+            st.write("Before work, say: Ya Allah, I do this for You.")
+        elif "pillar" in cc:
+            st.write("VIVID - Pillar")
+            st.write("Pillar is like iron pole holding fence roof.")
+            st.write("If you remove pole, roof falls.")
+            st.write("Salah is pillar of Deen.")
+            st.write("Do not let work remove your pillar.")
+        elif "heir" in cc:
+            st.write("VIVID - Heir and Neighbour")
+            st.write("Heir gets your property when you die.")
+            st.write("Like your son gets your shop.")
+            st.write("Treat neighbour well, greet him.")
+        elif "soul" in cc:
+            st.write("VIVID - Richness of Soul")
+            st.write("Man 1 has 3 shops, 2 cars, but never happy.")
+            st.write("Man 2 has small shop, but says Alhamdulillah.")
+            st.write("Man 2 is rich, his soul is rich.")
+        elif "mercy" in cc:
+            st.write("VIVID - Mercy")
+            st.write("Mercy is like mother hugs you, not beats you.")
+            st.write("If you forgive people, Allah will forgive you.")
+            st.write("Today: Forgive one person.")
+        elif "anger" in cc:
+            st.write("VIVID - Anger")
+            st.write("Anger is like fire in your chest.")
+            st.write("When angry, keep quiet, sit down, drink water.")
+            st.write("Make wudu.")
+        elif "brother" in cc:
+            st.write("VIVID - Love For Your Brother")
+            st.write("Imagine you have one sweet meat.")
+            st.write("You love it. You want to eat it alone.")
+            st.write("Islam says: Want same good for your brother.")
+        elif "purity" in cc:
+            st.write("VIVID - Purity")
+            st.write("Purity is cleanliness.")
+            st.write("Body, clothes, shop, heart.")
+            st.write("Before Salah, make fresh wudu.")
+        else:
+            st.write("Try one of these:")
+            st.write("intention, pillar, heir, soul, mercy, anger")
+elif st.session_state.page == "arabic":
+    go_home()
+    st.markdown("# 📖 " + ARABIC)
+    st.write("From Alif To Quran - For Your Sisters Too")
+    st.write("Lesson 1: Alif, Ba, Ta")
+    st.write("ALIF - BA - TA - THA - JEEM")
+    st.write("WALAD - A Boy")
+    st.write("QITT - A Cat")
+    st.write("BAAB - Door")
+    st.write("KITAAB - Book")
+    st.write("Lesson 2: How to join letters")
+    st.write("Lesson 3: Short Surahs")
+elif st.session_state.page == "deen":
+    go_home()
+    st.markdown("# 🤲 " + DEEN)
+    st.write("1. Salah - 5 Daily Prayers")
+    st.write("2. Night Dhikr - Before Sleep")
+    st.write("3. Suratul Mulk - Read Every Night")
+    st.write("4. Fasting - Monday and Thursday")
+    st.write("5. Good Character - Respect Parents")
+    dhikr = st.selectbox(
+        "Dhikr",
+        [
+            "SubhanAllah 33",
+            "Alhamdulillah 33",
+            "Allahu Akbar 33",
+            "Astaghfirullah",
+            "Ayatul Kursi"
+        ]
+    )
+    st.write("You chose: " + dhikr)
+elif st.session_state.page == "internet":
+    go_home()
+    st.markdown("# 🌐 " + INTERNET)
+    st.write("1. Sell your welding on WhatsApp and Facebook")
+    st.write("2. Show your designs, people will call you")
+    st.write("3. Learn free skills: CapCut, Canva")
+    st.write("4. Never pay for fake money doubling")
+elif st.session_state.page == "places":
+    go_home()
+    st.markdown("# 📍 " + PLACES)
+    st.write("SMI Places - Barnawa And Kaduna")
+    place = st.text_input("Name of Place")
+    if place:
+        st.write("Saved: " + place)
