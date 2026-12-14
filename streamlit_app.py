@@ -488,7 +488,7 @@ elif st.session_state.page == "hadith":
             answer = "Best of you is one with best character."
             source = "Sahih Al-Bukhari"
             explain = "Be honest, kind, do not cheat."
-                    st.success("Answer in the way of the Prophet")
+        st.success("Answer in the way of the Prophet")
         st.write("Hadith: " + answer)
         st.write("Source: " + source)
         st.write("Clear Explanation: " + explain)
