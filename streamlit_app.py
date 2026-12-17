@@ -616,7 +616,7 @@ if st.button("Ask"):
     if question:
         client = Groq(api_key=st.secrets["GROQ_API_KEY"])
         answer = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[
                 {"role": "system", "content": "You are SMI AI, a helpful assistant. Answer simply and clearly."},
                 {"role": "user", "content": question}
