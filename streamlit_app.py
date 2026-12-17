@@ -607,3 +607,19 @@ elif st.session_state.page == "places":
     place = st.text_input("Name of Place")
     if place:
         st.write("Saved: " + place)
+from groq import Groq
+
+st.header("Ask SMI AI")
+question = st.text_input("Ask anything:")
+
+if st.button("Ask"):
+    if question:
+        client = Groq(api_key=st.secrets["GROQ_API_KEY"])
+        answer = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[
+                {"role": "system", "content": "You are SMI AI, a helpful assistant. Answer simply and clearly."},
+                {"role": "user", "content": question}
+            ]
+        )
+        st.write(answer.choices[0].message.content)
