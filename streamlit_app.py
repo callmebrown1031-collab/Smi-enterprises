@@ -20,6 +20,18 @@ If you don't know something about SMI Enterprises, say you don't know yet."""}
 def hash_code(c):
     return hashlib.sha256(c.encode()).hexdigest()
 
+def make_key(row):
+    if row.get("email"): return "email:" + row["email"]
+    if row.get("phone"): return "phone:" + row["phone"]
+    return "code:" + row["code"]
+
+def find_user(method, value):
+    if method == "Email":
+        return db.table("users").select("*").eq("email", value.lower()).execute().data
+    if method == "Phone Number":
+        return db.table("users").select("*").eq("phone", value).execute().data
+    return db.table("users").select("*").eq("code", hash_code(value)).execute().data
+
 with st.sidebar:
     st.header("👑 Admin")
     admin = st.text_input("Admin code", type="password")
@@ -38,39 +50,35 @@ with st.sidebar:
 
 if "user" not in st.session_state:
     tab1, tab2 = st.tabs(["Sign In", "Sign Up"])
-    with tab2:
-        st.info("Give all 3 one time only. After, sign in with any ONE.")
-        email = st.text_input("Email", key="su_email").strip().lower()
-        phone = st.text_input("Phone Number", key="su_phone").strip()
-        code = st.text_input("Secret Code", type="password", key="su_code")
-        if st.button("Create Account"):
-            if "@" not in email or len(phone) < 10 or len(code) < 4:
-                st.error("Enter correct email, phone, code at least 4 characters.")
-            else:
-                try:
-                    db.table("users").insert({"email":email,"phone":phone,"code":hash_code(code)}).execute()
-                    st.success("Account created. Now Sign In with any one.")
-                except Exception:
-                    st.error("Email, phone, or code already used.")
     with tab1:
-        method = st.radio("Sign in with:", ["Email", "Phone Number", "Secret Code"])
-        value = st.text_input(method, type="password" if method=="Secret Code" else "default").strip()
+        method = st.radio("Sign in with:", ["Email", "Phone Number", "Secret Code"], key="si_method")
+        value = st.text_input(method, type="password" if method=="Secret Code" else "default", key="si_value").strip()
         if st.button("Sign In"):
-            if method == "Email":
-                rows = db.table("users").select("*").eq("email", value.lower()).execute().data
-            elif method == "Phone Number":
-                rows = db.table("users").select("*").eq("phone", value).execute().data
-            else:
-                rows = db.table("users").select("*").eq("code", hash_code(value)).execute().data
+            rows = find_user(method, value)
             if rows:
-                st.session_state.user = f"{rows[0]['email']}|{rows[0]['phone']}"
+                st.session_state.user = make_key(rows[0])
                 st.rerun()
             else:
-                st.error("Not found. Check it, or Sign Up first.")
+                st.error("Not found. Sign Up first.")
+    with tab2:
+        st.info("Choose any ONE only to create account.")
+        method = st.radio("Sign up with:", ["Email", "Phone Number", "Secret Code"], key="su_method")
+        value = st.text_input(method, type="password" if method=="Secret Code" else "default", key="su_value").strip()
+        if st.button("Sign Up"):
+            valid = ("@" in value) if method=="Email" else len(value) >= 10 if method=="Phone Number" else len(value) >= 4
+            if not valid:
+                st.error("Enter it correctly.")
+            elif find_user(method, value):
+                st.error("Already used. Sign In instead.")
+            else:
+                data = {"email": value.lower()} if method=="Email" else {"phone": value} if method=="Phone Number" else {"code": hash_code(value)}
+                row = db.table("users").insert(data).execute().data[0]
+                st.session_state.user = make_key(row)
+                st.rerun()
     st.stop()
 
 user_key = st.session_state.user
-st.success(f"Welcome {user_key.split('|')[0]}")
+st.success("Welcome")
 if st.button("Logout"):
     del st.session_state.user
     st.session_state.pop("messages", None)
