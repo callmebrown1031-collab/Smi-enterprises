@@ -120,7 +120,7 @@ if prompt := st.chat_input("Write in any language..."):
         st.write(prompt)
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
-            reply = ai_reply(st.session_state.messages[-60:])
+            reply = ai_reply(st.session_state.messages[-60:] + [{"role":"system","content":"CRITICAL RULE: Look at LAST user message only. Reply 100% in that exact language. English = reply English only. Hausa = reply Hausa only. Arabic = reply Arabic only. Ignore language of old memory."}])
         st.write(reply)
     st.session_state.messages.append({"role":"assistant","content":reply})
     db.table("chats").insert({"user_code":user_key,"role":"assistant","content":reply}).execute()
