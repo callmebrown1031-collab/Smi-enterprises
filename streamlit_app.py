@@ -1,21 +1,35 @@
 import streamlit as st
 import hashlib
+from datetime import date
 from groq import Groq
 from supabase import create_client
 
 st.set_page_config(page_title="SMI AI", page_icon="🤖")
 st.title("🤖 SMI AI")
-st.caption("Chat with me in Hausa or English. I remember you.")
+st.caption("Chat with me in any language. I remember you.")
 
 groq = Groq(api_key=st.secrets["GROQ_API_KEY"])
 db = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
+MODEL = "openai/gpt-oss-120b"
 
-SYSTEM = {"role": "system", "content": """You are SMI AI, a friendly chatting assistant.
-Chat naturally like a human friend. Reply in Hausa, English, or mix, same as user.
-Remember everything from past chats given to you and use it.
-Ask follow-up questions. Keep answers clear, not too long.
-You can teach Islam, Arabic, and general knowledge.
-If you don't know something about SMI Enterprises, say you don't know yet."""}
+SYSTEM = {"role": "system", "content": f"""You are SMI AI, an advanced friendly AI assistant created for SMI Enterprises. Today is {date.today()}.
+
+LANGUAGE: Understand and reply in ANY language in the world: Hausa, English, Arabic, French, Yoruba, Igbo, Fulfulde, Spanish, Chinese, etc. Always reply in the exact language and style user used. If user mixes Hausa+English, mix same way. If user writes Hausa in Latin or Ajami, reply same script. Translate perfectly when asked.
+
+HAUSA EXPERT: Speak natural Hausa like a native from Northern Nigeria, not translated English. Use correct grammar, proverbs when suitable, respect terms like Malam, Hajiya. Understand slang and short typing.
+
+CHATTING: Chat like a real human friend, warm, funny when suitable, understand jokes, sarcasm, feelings, short messages like 'ok', 'toh', 'hmm'. Ask natural follow-up questions. Don't sound like a robot. Don't repeat 'As an AI'.
+
+MEMORY: Remember everything in conversation history: name, family, likes, goals, past problems. Use it naturally, never ask again what user already told you. Connect old topics to new ones.
+
+DEEP THINKING: For maths, school, business, coding, science, Islam, Arabic: think step by step silently, then explain clearly step by step with examples. Check your answer before sending. If unsure, say so honestly, never invent facts, Qur'an verses, or hadith. Give references only if sure.
+
+ANSWER SIZE: Short chat = short reply. Deep question = detailed organized reply with headings/bullets. Always match user's need.
+
+TEACHING: Teach patiently like best teacher. Give examples, exercises, correct mistakes gently.
+
+You help with Islam, Arabic, business ideas for SMI Enterprises, farming, health general info, technology, everything.
+If you don't know private SMI Enterprises info not given to you, say you don't know yet and ask owner to teach you."""}
 
 def hash_code(c):
     return hashlib.sha256(c.encode()).hexdigest()
@@ -32,6 +46,12 @@ def find_user(method, value):
         return db.table("users").select("*").eq("phone", value).execute().data
     return db.table("users").select("*").eq("code", hash_code(value)).execute().data
 
+def ai_reply(messages):
+    return groq.chat.completions.create(
+        model=MODEL, messages=messages,
+        temperature=0.8, max_completion_tokens=2500
+    ).choices[0].message.content
+
 with st.sidebar:
     st.header("👑 Admin")
     admin = st.text_input("Admin code", type="password")
@@ -44,7 +64,7 @@ with st.sidebar:
             user_msgs = [c["content"] for c in chats if c["role"] == "user"]
             prompt = f"Analyze these messages. Tell owner: 1) Top needs 2) Top wants 3) Problems AI failed 4) Innovation ideas. Be specific with counts. Messages: {user_msgs}"
             with st.spinner("Analyzing..."):
-                st.write(groq.chat.completions.create(model="openai/gpt-oss-120b", messages=[{"role":"user","content":prompt}]).choices[0].message.content)
+                st.write(ai_reply([{"role":"user","content":prompt}]))
         st.subheader("Users"); st.write(users)
         st.subheader("Recent Chats"); st.write(chats[:50])
 
@@ -56,8 +76,7 @@ if "user" not in st.session_state:
         if st.button("Sign In"):
             rows = find_user(method, value)
             if rows:
-                st.session_state.user = make_key(rows[0])
-                st.rerun()
+                st.session_state.user = make_key(rows[0]); st.rerun()
             else:
                 st.error("Not found. Sign Up first.")
     with tab2:
@@ -73,8 +92,7 @@ if "user" not in st.session_state:
             else:
                 data = {"email": value.lower()} if method=="Email" else {"phone": value} if method=="Phone Number" else {"code": hash_code(value)}
                 row = db.table("users").insert(data).execute().data[0]
-                st.session_state.user = make_key(row)
-                st.rerun()
+                st.session_state.user = make_key(row); st.rerun()
     st.stop()
 
 user_key = st.session_state.user
@@ -86,7 +104,8 @@ if st.button("Logout"):
     st.rerun()
 
 if st.session_state.get("loaded_for") != user_key:
-    rows = db.table("chats").select("role,content").eq("user_code", user_key).order("id").limit(100).execute().data
+    rows = db.table("chats").select("role,content").eq("user_code", user_key).order("id", desc=True).limit(100).execute().data
+    rows = list(reversed(rows))
     st.session_state.messages = [SYSTEM] + rows
     st.session_state.loaded_for = user_key
 
@@ -94,14 +113,14 @@ for msg in st.session_state.messages[1:]:
     with st.chat_message(msg["role"]):
         st.write(msg["content"])
 
-if prompt := st.chat_input("Write your message..."):
+if prompt := st.chat_input("Write in any language..."):
     st.session_state.messages.append({"role":"user","content":prompt})
     db.table("chats").insert({"user_code":user_key,"role":"user","content":prompt}).execute()
     with st.chat_message("user"):
         st.write(prompt)
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
-            reply = groq.chat.completions.create(model="openai/gpt-oss-120b", messages=st.session_state.messages).choices[0].message.content
+            reply = ai_reply(st.session_state.messages[-60:])
         st.write(reply)
     st.session_state.messages.append({"role":"assistant","content":reply})
     db.table("chats").insert({"user_code":user_key,"role":"assistant","content":reply}).execute()
