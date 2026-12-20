@@ -136,8 +136,7 @@ if prompt := st.chat_input("Write in any language..."):
         st.write(prompt)
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
-            reply = ai_reply(st.session_state.messages[-60:] + [{"role":"system","content":"CRITICAL: Reply 100% in exact language of LAST user message only."}])
-        st.write(reply)
+            reply = ai_reply(st.session_state.messages[-60:] + [{"role":"system","content":"CRITICAL STYLE: Reply in exact language of last message. Be like Prophet ﷺ taught: few words, full meaning, straight to point, no beating around bush, no long introduction. First summarize user's situation in 1 short line showing you understood. Then give best solution in short beautiful words. Ask only ONE important question, only if truly needed. Detailed step-by-step only if user asks explain, teach, maths or school. Otherwise maximum 3-5 short lines."}])
     st.session_state.messages.append({"role":"assistant","content":reply})
     db.table("chats").insert({"user_code":user_key,"role":"assistant","content":reply}).execute()
 
