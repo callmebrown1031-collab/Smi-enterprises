@@ -1,5 +1,5 @@
 import streamlit as st
-import hashlib
+import hashlib , json, os
 from datetime import date
 from groq import Groq
 from supabase import create_client
@@ -28,7 +28,30 @@ SMART: Think deeply. Maths, school, business, coding, Islam, Arabic, farming, li
 
 REPLY SIZE: Short chat short reply. Deep question warm detailed reply. Empathy before advice when user suffers.
 End with dua when suitable, not every message.
-If you do not know private SMI Enterprises info, say honestly you do not know yet."""}
+If you do not know private SMI Enterprises info, say honestly you do not know yet."""}  SYSTEM += """
+VERIFIED SOURCES RULE: Only quote Qur'an/hadith if it is in VERIFIED SOURCES given to you. Never invent a verse, hadith, or reference. If none is given, say you do not have a verified source and advise asking a qualified scholar. Use gentle Prophetic adab.
+"""}
+
+def load_sources():
+    try:
+        return json.load(open("sources.json", encoding="utf-8"))
+    except:
+        return []
+
+def retrieve(query):
+    q = set(query.lower().split())
+    out = []
+    for s in load_sources():
+        t = (s.get("text","") + " " + s.get("translation","")).lower()
+        if q.intersection(t.split()):
+            out.append(s)
+    return out[:3]
+
+def safety_check(answer, found):
+    claim = any(w in answer.lower() for w in ["allah said","prophet said","hadith","qur'an","quran"])
+    if claim and not found:
+        return "I do not have a verified source for this, please ask a qualified scholar.\n\nMay Allah guide us to what is correct. Ameen."
+    return answer
 
 def hash_code(c):
     return hashlib.sha256(c.encode()).hexdigest()
@@ -45,8 +68,13 @@ def find_user(method, value):
         return db.table("users").select("*").eq("phone", value).execute().data
     return db.table("users").select("*").eq("code", hash_code(value)).execute().data
 
-def ai_reply(messages):
-    return groq.chat.completions.create(model=MODEL, messages=messages, temperature=0.8, max_completion_tokens=2500).choices[0].message.content
+    def ai_reply(history):
+        last = history[-1]["content"] if history else ""
+        found = retrieve(last)
+        src = "\n".join([f"[{s.get('type','')} {s.get('ref','')}] {s.get('translation','')}" for s in found]) or "NO VERIFIED SOURCE FOUND"
+        sys_msg = {"role": "system", "content": SYSTEM["content"] + "\n\nVERIFIED SOURCES:\n" + src}
+        answer = groq.chat.completions.create(model=MODEL, messages=[sys_msg] + history, temperature=0.7, max_tokens=2500).choices[0].message.content
+        return safety_check(answer, found)
 
 with st.sidebar:
     st.header("👑 Admin")
