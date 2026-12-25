@@ -66,9 +66,8 @@ def find_user(method, value):
         return db.table("users").select("*").eq("email", value.lower()).execute().data
     if method == "Phone Number":
         return db.table("users").select("*").eq("phone", value).execute().data
-    return db.table("users").select("*").eq("code", hash_code(value)).execute().data
-
-    def ai_reply(history):
+    return db.table("users").select("*").eq("code", hash_code(value)).execute().data   
+def ai_reply(history):
         last = history[-1]["content"] if history else ""
         found = retrieve(last)
         src = "\n".join([f"[{s.get('type','')} {s.get('ref','')}] {s.get('translation','')}" for s in found]) or "NO VERIFIED SOURCE FOUND"
